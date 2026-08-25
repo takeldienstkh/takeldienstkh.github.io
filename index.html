@@ -1,50 +1,40 @@
-html
+```html
 <!DOCTYPE html>
 <html lang="nl-BE">
 <head>
   <meta charset="UTF-8">
-
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Takeldienst Lier 24/7 | Taxi & Takeldienst KH Lier</title>
+  <title>Takeldienst Antwerpen & Lier 24/7 | KH Company</title>
 
-  <meta
-    name="description"
-    content="24/7 takeldienst in Lier en omgeving. Hulp bij autopech, ongeval en voertuigtransport. Taxi & Takeldienst KH Lier is bereikbaar dag en nacht."
-  >
+  <meta name="description" content="24/7 takeldienst in Antwerpen, Lier en omgeving. Pech, ongeval of voertuigtransport? KH Company helpt particulieren met takeling, berging en transport in België, Europa en het VK.">
 
   <meta name="robots" content="index, follow">
-
-  <!-- Replace this URL with your custom domain later if you get one -->
-  <link
-    rel="canonical"
-    href="https://takeldienstkh.github.io/"
-  >
+  <link rel="canonical" href="https://takeldienstkh.github.io/">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="nl_BE">
-  <meta property="og:title" content="Takeldienst Lier 24/7 | KH Lier">
-  <meta
-    property="og:description"
-    content="24/7 takeldienst, pechhulp en voertuigtransport in Lier en omgeving."
-  >
+  <meta property="og:title" content="Takeldienst Antwerpen & Lier 24/7 | KH Company">
+  <meta property="og:description" content="24/7 takeldienst, pechhulp, voertuigberging en voertuigtransport vanuit Lier naar Antwerpen, België, Europa en het VK.">
   <meta property="og:url" content="https://takeldienstkh.github.io/">
 
-  <meta name="theme-color" content="#0b0f14">
+  <meta name="theme-color" content="#090d12">
 
   <style>
     :root {
-      --dark: #0b0f14;
-      --dark-2: #111820;
-      --card: #151e27;
-      --yellow: #ffca28;
-      --yellow-dark: #e7ae00;
+      --black: #090d12;
+      --black-2: #0e141b;
+      --panel: #141c25;
+      --panel-2: #19232e;
+      --yellow: #ffc928;
+      --yellow-hover: #eab20d;
       --white: #ffffff;
-      --text: #d7dde3;
-      --muted: #9ca8b4;
+      --text: #d9e0e7;
+      --muted: #91a0ae;
       --border: rgba(255,255,255,.09);
-      --green: #27c281;
+      --green: #31c887;
       --max: 1180px;
+      --radius: 16px;
     }
 
     * {
@@ -58,17 +48,11 @@ html
     }
 
     body {
-      font-family:
-        Inter,
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        Roboto,
-        Arial,
-        sans-serif;
-      background: var(--dark);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI",
+                   Roboto, Arial, sans-serif;
+      background: var(--black);
       color: var(--white);
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     a {
@@ -76,36 +60,35 @@ html
       text-decoration: none;
     }
 
-    img {
-      max-width: 100%;
-      display: block;
+    .container {
+      width: min(calc(100% - 40px), var(--max));
+      margin: 0 auto;
     }
 
-    .container {
-      width: min(100% - 40px, var(--max));
-      margin-inline: auto;
-    }
+    /* TOP BAR */
 
     .topbar {
       background: var(--yellow);
-      color: #111;
+      color: #101010;
       text-align: center;
-      font-weight: 800;
       padding: 9px 15px;
-      font-size: .9rem;
+      font-size: .88rem;
+      font-weight: 800;
     }
+
+    /* HEADER */
 
     header {
       position: sticky;
       top: 0;
-      z-index: 100;
-      background: rgba(11,15,20,.95);
-      backdrop-filter: blur(12px);
+      z-index: 1000;
+      background: rgba(9,13,18,.94);
+      backdrop-filter: blur(15px);
       border-bottom: 1px solid var(--border);
     }
 
     .nav {
-      min-height: 74px;
+      min-height: 76px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -113,22 +96,32 @@ html
     }
 
     .logo {
-      font-weight: 900;
-      font-size: 1.1rem;
-      letter-spacing: -.03em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 950;
+      font-size: 1.25rem;
+      letter-spacing: -.04em;
     }
 
-    .logo span {
-      color: var(--yellow);
+    .logo-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      background: var(--yellow);
+      color: #111;
+      font-weight: 950;
     }
 
     nav ul {
       list-style: none;
       display: flex;
       align-items: center;
-      gap: 25px;
-      font-size: .93rem;
-      font-weight: 650;
+      gap: 26px;
+      font-size: .92rem;
+      font-weight: 700;
     }
 
     nav a:hover {
@@ -138,27 +131,25 @@ html
     .nav-call {
       background: var(--yellow);
       color: #111;
-      padding: 11px 18px;
+      padding: 12px 19px;
       border-radius: 9px;
-      font-weight: 900;
+      font-weight: 950;
     }
 
-    .mobile-menu {
-      display: none;
-      border: 0;
-      background: none;
-      color: white;
-      font-size: 1.6rem;
-      cursor: pointer;
+    .nav-call:hover {
+      background: var(--yellow-hover);
     }
+
+    /* HERO */
 
     .hero {
       position: relative;
       overflow: hidden;
-      padding: 100px 0 80px;
+      padding: 105px 0 90px;
       background:
-        radial-gradient(circle at 80% 20%, rgba(255,202,40,.12), transparent 35%),
-        linear-gradient(135deg, #0b0f14 0%, #111a23 100%);
+        radial-gradient(circle at 80% 20%, rgba(255,201,40,.13), transparent 32%),
+        radial-gradient(circle at 10% 90%, rgba(255,201,40,.05), transparent 30%),
+        linear-gradient(135deg, #090d12, #111a23);
     }
 
     .hero-grid {
@@ -171,12 +162,12 @@ html
     .eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
       color: var(--yellow);
-      font-weight: 900;
       text-transform: uppercase;
-      letter-spacing: .08em;
-      font-size: .78rem;
+      letter-spacing: .1em;
+      font-size: .76rem;
+      font-weight: 950;
       margin-bottom: 20px;
     }
 
@@ -184,45 +175,45 @@ html
       content: "";
       width: 8px;
       height: 8px;
-      border-radius: 50%;
       background: var(--green);
-      box-shadow: 0 0 0 5px rgba(39,194,129,.12);
+      border-radius: 50%;
+      box-shadow: 0 0 0 5px rgba(49,200,135,.12);
     }
 
     h1 {
-      font-size: clamp(2.5rem, 6vw, 5rem);
-      line-height: .98;
-      letter-spacing: -.055em;
-      max-width: 800px;
-      margin-bottom: 25px;
+      max-width: 850px;
+      font-size: clamp(2.8rem, 6vw, 5.25rem);
+      line-height: .97;
+      letter-spacing: -.06em;
+      margin-bottom: 26px;
     }
 
     h1 span {
       color: var(--yellow);
     }
 
-    .hero-text {
+    .hero-copy {
+      max-width: 700px;
       color: var(--text);
       font-size: 1.15rem;
-      max-width: 680px;
       margin-bottom: 30px;
     }
 
-    .buttons {
+    .hero-buttons {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
     }
 
     .btn {
+      min-height: 53px;
+      padding: 0 22px;
+      border-radius: 9px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 52px;
-      padding: 0 22px;
-      border-radius: 9px;
       font-weight: 900;
-      transition: .2s ease;
+      transition: .2s;
     }
 
     .btn-primary {
@@ -231,125 +222,143 @@ html
     }
 
     .btn-primary:hover {
-      background: var(--yellow-dark);
+      background: var(--yellow-hover);
       transform: translateY(-1px);
     }
 
-    .btn-secondary {
+    .btn-outline {
       border: 1px solid var(--border);
-      background: rgba(255,255,255,.04);
+      background: rgba(255,255,255,.035);
     }
 
-    .btn-secondary:hover {
+    .btn-outline:hover {
       border-color: var(--yellow);
       color: var(--yellow);
     }
 
+    /* HERO CARD */
+
     .hero-card {
-      background: linear-gradient(145deg, #18232e, #0f151c);
+      background: linear-gradient(145deg, var(--panel-2), #0d141b);
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 30px;
-      box-shadow: 0 25px 80px rgba(0,0,0,.3);
+      box-shadow: 0 30px 80px rgba(0,0,0,.32);
     }
 
     .hero-card h2 {
-      font-size: 1.35rem;
-      margin-bottom: 20px;
+      font-size: 1.45rem;
+      margin-bottom: 8px;
     }
 
-    .emergency {
-      display: block;
-      background: var(--yellow);
-      color: #111;
-      padding: 18px;
-      border-radius: 12px;
-      text-align: center;
-      font-size: 1.3rem;
-      font-weight: 950;
+    .hero-card > p {
+      color: var(--muted);
       margin-bottom: 22px;
     }
 
-    .facts {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+    .call-box {
+      display: block;
+      background: var(--yellow);
+      color: #111;
+      border-radius: 12px;
+      padding: 17px;
+      text-align: center;
+      font-size: 1.2rem;
+      font-weight: 950;
+      margin-bottom: 18px;
     }
 
-    .fact {
-      background: rgba(255,255,255,.04);
+    .small-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    .hero-facts {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 9px;
+      margin-top: 20px;
+    }
+
+    .hero-fact {
+      background: rgba(255,255,255,.045);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 15px 10px;
+      border-radius: 11px;
+      padding: 13px 8px;
       text-align: center;
     }
 
-    .fact strong {
+    .hero-fact strong {
       display: block;
       color: var(--yellow);
-      font-size: 1.25rem;
+      font-size: 1.15rem;
     }
 
-    .fact small {
+    .hero-fact small {
       color: var(--muted);
-      font-size: .75rem;
+      font-size: .72rem;
     }
+
+    /* GENERAL */
 
     section {
-      padding: 90px 0;
+      padding: 92px 0;
     }
 
-    .section-head {
-      max-width: 720px;
+    .dark-section {
+      background: var(--black-2);
+    }
+
+    .section-header {
+      max-width: 750px;
       margin-bottom: 45px;
     }
 
-    .section-head h2 {
-      font-size: clamp(2rem, 4vw, 3.2rem);
+    .section-header h2 {
+      font-size: clamp(2rem, 4vw, 3.3rem);
       line-height: 1.05;
-      letter-spacing: -.04em;
+      letter-spacing: -.045em;
       margin-bottom: 15px;
     }
 
-    .section-head p {
+    .section-header p {
       color: var(--muted);
-      font-size: 1.05rem;
+      font-size: 1.04rem;
     }
 
-    .services {
-      background: #0e141b;
-    }
+    /* SERVICES */
 
     .service-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+      grid-template-columns: repeat(3,1fr);
+      gap: 17px;
     }
 
-    .service {
-      background: var(--card);
+    .service-card {
+      background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: var(--radius);
       padding: 28px;
-      transition: .2s ease;
+      transition: .2s;
     }
 
-    .service:hover {
+    .service-card:hover {
       transform: translateY(-4px);
-      border-color: rgba(255,202,40,.45);
+      border-color: rgba(255,201,40,.45);
     }
 
     .service-icon {
       font-size: 2rem;
-      margin-bottom: 18px;
+      margin-bottom: 17px;
     }
 
-    .service h3 {
-      font-size: 1.25rem;
-      margin-bottom: 10px;
+    .service-card h3 {
+      font-size: 1.22rem;
+      margin-bottom: 9px;
     }
 
-    .service p {
+    .service-card p {
       color: var(--muted);
       margin-bottom: 18px;
     }
@@ -359,111 +368,185 @@ html
       font-weight: 850;
     }
 
-    .why {
+    /* DIFFERENCE */
+
+    .difference {
       display: grid;
-      grid-template-columns: .8fr 1.2fr;
+      grid-template-columns: .85fr 1.15fr;
       gap: 70px;
       align-items: start;
     }
 
-    .why h2 {
-      font-size: clamp(2rem, 4vw, 3.2rem);
-      line-height: 1.05;
-      letter-spacing: -.04em;
+    .difference-title h2 {
+      font-size: clamp(2.1rem,4vw,3.3rem);
+      line-height: 1.04;
+      letter-spacing: -.045em;
     }
 
-    .why-list {
+    .difference-list {
       display: grid;
-      gap: 15px;
+      gap: 14px;
     }
 
-    .why-item {
-      padding: 22px;
+    .difference-item {
+      background: rgba(255,255,255,.025);
       border: 1px solid var(--border);
       border-radius: 14px;
-      background: rgba(255,255,255,.025);
+      padding: 22px;
     }
 
-    .why-item strong {
+    .difference-item strong {
       display: block;
+      font-size: 1.06rem;
       margin-bottom: 6px;
-      font-size: 1.05rem;
     }
 
-    .why-item p {
+    .difference-item p {
       color: var(--muted);
     }
 
-    .process {
-      background: #0e141b;
+    /* HIGHWAY */
+
+    .highway {
+      background:
+        linear-gradient(135deg, rgba(255,201,40,.07), transparent 45%),
+        var(--black);
     }
 
-    .steps {
+    .highway-box {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 15px;
-    }
-
-    .step {
-      position: relative;
-      padding: 25px;
-      background: var(--card);
-      border-radius: 14px;
+      grid-template-columns: 1fr 1fr;
+      gap: 35px;
+      background: var(--panel);
       border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 38px;
     }
 
-    .step-number {
-      color: var(--yellow);
-      font-weight: 950;
-      font-size: .85rem;
+    .highway-box h2 {
+      font-size: 2rem;
+      line-height: 1.08;
+      margin-bottom: 15px;
+    }
+
+    .highway-box p {
+      color: var(--muted);
       margin-bottom: 18px;
     }
 
-    .step h3 {
-      margin-bottom: 8px;
+    .safety-list {
+      display: grid;
+      gap: 10px;
     }
 
-    .step p {
-      color: var(--muted);
-      font-size: .95rem;
+    .safety-item {
+      display: flex;
+      gap: 12px;
+      padding: 13px;
+      border-radius: 10px;
+      background: rgba(255,255,255,.04);
     }
 
-    .area {
-      background:
-        radial-gradient(circle at 20% 50%, rgba(255,202,40,.08), transparent 35%),
-        var(--dark);
+    .safety-item b {
+      color: var(--yellow);
     }
 
-    .area-box {
-      background: var(--card);
+    /* TRANSPORT */
+
+    .transport-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .transport-card {
+      background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 35px;
+      border-radius: 16px;
+      padding: 30px;
     }
 
-    .area-box p {
-      color: var(--text);
-      font-size: 1.05rem;
-      margin-bottom: 20px;
+    .transport-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 12px;
+    }
+
+    .transport-card p {
+      color: var(--muted);
+      margin-bottom: 18px;
     }
 
     .tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 9px;
+      gap: 8px;
     }
 
     .tag {
-      background: rgba(255,255,255,.05);
       border: 1px solid var(--border);
-      padding: 8px 12px;
+      background: rgba(255,255,255,.04);
       border-radius: 100px;
+      padding: 7px 11px;
+      font-size: .83rem;
       color: var(--text);
-      font-size: .9rem;
     }
 
-    .faq {
+    /* AREA */
+
+    .area-box {
+      background: linear-gradient(145deg,#18232e,#111820);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 38px;
+    }
+
+    .area-box h2 {
+      font-size: clamp(2rem,4vw,3rem);
+      line-height: 1.05;
+      margin-bottom: 15px;
+    }
+
+    .area-box p {
+      color: var(--muted);
+      max-width: 800px;
+      margin-bottom: 22px;
+    }
+
+    /* INTERNATIONAL */
+
+    .international {
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 0,rgba(255,201,40,.1),transparent 35%),
+        var(--black-2);
+    }
+
+    .international-inner {
       max-width: 850px;
+      margin: auto;
+    }
+
+    .international h2 {
+      font-size: clamp(2.3rem,5vw,4rem);
+      line-height: 1;
+      letter-spacing: -.05em;
+      margin-bottom: 18px;
+    }
+
+    .international h2 span {
+      color: var(--yellow);
+    }
+
+    .international p {
+      color: var(--muted);
+      font-size: 1.08rem;
+      margin-bottom: 25px;
+    }
+
+    /* FAQ */
+
+    .faq {
+      max-width: 900px;
     }
 
     details {
@@ -473,52 +556,55 @@ html
 
     summary {
       cursor: pointer;
-      font-weight: 800;
-      font-size: 1.05rem;
+      font-weight: 850;
+      font-size: 1.04rem;
     }
 
     details p {
       color: var(--muted);
       padding-top: 12px;
-      max-width: 750px;
+      max-width: 800px;
     }
 
+    /* CONTACT */
+
     .contact {
-      background: #0e141b;
+      background: var(--black-2);
     }
 
     .contact-grid {
       display: grid;
       grid-template-columns: .9fr 1.1fr;
-      gap: 40px;
+      gap: 25px;
     }
 
     .contact-card {
-      background: var(--card);
+      background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 30px;
+      padding: 32px;
     }
 
     .contact-card h2 {
       font-size: 2rem;
-      margin-bottom: 15px;
+      line-height: 1.08;
+      margin-bottom: 12px;
     }
 
-    .contact-card p {
+    .contact-card > p {
       color: var(--muted);
       margin-bottom: 25px;
     }
 
     .contact-details {
       display: grid;
-      gap: 15px;
+      gap: 12px;
     }
 
     .contact-detail {
       padding: 15px;
-      background: rgba(255,255,255,.035);
       border-radius: 10px;
+      background: rgba(255,255,255,.035);
     }
 
     .contact-detail small {
@@ -529,46 +615,19 @@ html
 
     .contact-detail a {
       color: var(--yellow);
-      font-weight: 800;
+      font-weight: 850;
     }
 
-    form {
-      display: grid;
-      gap: 14px;
-    }
-
-    label {
-      font-size: .85rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    input,
-    textarea,
-    select {
-      width: 100%;
-      margin-top: 6px;
-      padding: 14px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: #0c1117;
-      color: white;
-      font: inherit;
-    }
-
-    textarea {
-      min-height: 130px;
-      resize: vertical;
-    }
+    /* FOOTER */
 
     footer {
-      padding: 50px 0 90px;
       border-top: 1px solid var(--border);
+      padding: 50px 0 90px;
     }
 
     .footer-grid {
       display: grid;
-      grid-template-columns: 1.5fr 1fr 1fr;
+      grid-template-columns: 1.4fr 1fr 1fr;
       gap: 40px;
     }
 
@@ -588,20 +647,25 @@ html
     }
 
     .copyright {
-      margin-top: 45px;
+      margin-top: 40px;
       padding-top: 20px;
       border-top: 1px solid var(--border);
       color: var(--muted);
-      font-size: .85rem;
+      font-size: .82rem;
     }
+
+    /* MOBILE CALL */
 
     .mobile-call {
       display: none;
     }
 
-    @media (max-width: 900px) {
+    /* RESPONSIVE */
+
+    @media (max-width: 950px) {
       .hero-grid,
-      .why,
+      .difference,
+      .highway-box,
       .contact-grid {
         grid-template-columns: 1fr;
       }
@@ -610,30 +674,22 @@ html
         grid-template-columns: 1fr 1fr;
       }
 
-      .steps {
-        grid-template-columns: 1fr 1fr;
-      }
-
       nav ul {
         display: none;
-      }
-
-      .mobile-menu {
-        display: block;
       }
     }
 
     @media (max-width: 620px) {
       .container {
-        width: min(100% - 28px, var(--max));
+        width: min(calc(100% - 28px), var(--max));
       }
 
       .topbar {
-        font-size: .78rem;
+        font-size: .76rem;
       }
 
       .nav {
-        min-height: 64px;
+        min-height: 65px;
       }
 
       .nav-call {
@@ -641,18 +697,18 @@ html
       }
 
       .hero {
-        padding: 70px 0 55px;
+        padding: 70px 0 60px;
       }
 
       h1 {
         font-size: 2.75rem;
       }
 
-      .hero-text {
+      .hero-copy {
         font-size: 1rem;
       }
 
-      .buttons {
+      .hero-buttons {
         flex-direction: column;
       }
 
@@ -660,35 +716,41 @@ html
         width: 100%;
       }
 
-      .facts {
-        grid-template-columns: 1fr;
-      }
-
       section {
         padding: 65px 0;
       }
 
       .service-grid,
-      .steps,
+      .transport-grid,
       .footer-grid {
         grid-template-columns: 1fr;
       }
 
+      .hero-facts {
+        grid-template-columns: 1fr;
+      }
+
+      .highway-box,
+      .area-box,
+      .contact-card {
+        padding: 24px;
+      }
+
       .mobile-call {
-        position: fixed;
         display: flex;
-        bottom: 12px;
+        position: fixed;
         left: 12px;
         right: 12px;
-        z-index: 200;
-        justify-content: center;
+        bottom: 12px;
+        z-index: 2000;
+        min-height: 56px;
         align-items: center;
-        min-height: 55px;
+        justify-content: center;
+        border-radius: 12px;
         background: var(--yellow);
         color: #111;
-        border-radius: 12px;
         font-weight: 950;
-        box-shadow: 0 8px 30px rgba(0,0,0,.4);
+        box-shadow: 0 10px 35px rgba(0,0,0,.45);
       }
     }
   </style>
@@ -699,7 +761,7 @@ html
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "@id": "https://takeldienstkh.github.io/#business",
-    "name": "Taxi & Takeldienst KH Lier",
+    "name": "KH Company BV",
     "url": "https://takeldienstkh.github.io/",
     "telephone": "+32483435044",
     "email": "info@khlier.be",
@@ -710,12 +772,27 @@ html
       "addressLocality": "Lier",
       "addressCountry": "BE"
     },
-    "areaServed": {
-      "@type": "City",
-      "name": "Lier"
-    },
+    "areaServed": [
+      {
+        "@type": "City",
+        "name": "Antwerpen"
+      },
+      {
+        "@type": "City",
+        "name": "Lier"
+      },
+      {
+        "@type": "AdministrativeArea",
+        "name": "Antwerpen"
+      },
+      {
+        "@type": "Country",
+        "name": "Belgium"
+      }
+    ],
     "openingHours": "Mo-Su 00:00-23:59",
-    "description": "24/7 takeldienst, pechhulp, voertuigtransport en taxi in Lier en omgeving."
+    "priceRange": "€€",
+    "description": "24/7 takeldienst, pechhulp, voertuigberging en voertuigtransport vanuit Lier naar Antwerpen, België, Europa en het Verenigd Koninkrijk."
   }
   </script>
 </head>
@@ -723,33 +800,31 @@ html
 <body>
 
   <div class="topbar">
-    24/7 bereikbaar in Lier en omgeving · Pechhulp & takeldienst
+    24/7 bereikbaar · Takeldienst Antwerpen & Lier · België & internationaal voertuigtransport
   </div>
 
   <header>
     <div class="container nav">
 
-      <a class="logo" href="/">
-        KH <span>LIER</span>
+      <a href="/" class="logo" aria-label="KH Company">
+        <span class="logo-mark">KH</span>
+        <span>COMPANY</span>
       </a>
 
       <nav aria-label="Hoofdnavigatie">
         <ul>
           <li><a href="#diensten">Diensten</a></li>
-          <li><a href="#werkwijze">Werkwijze</a></li>
+          <li><a href="#snelweg">Pech op de snelweg</a></li>
+          <li><a href="#transport">Transport</a></li>
           <li><a href="#werkgebied">Werkgebied</a></li>
           <li><a href="#faq">FAQ</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
 
-      <a class="nav-call" href="tel:+32483435044">
-        Bel nu
+      <a href="tel:+32483435044" class="nav-call">
+        Bel 24/7
       </a>
-
-      <button class="mobile-menu" aria-label="Menu">
-        ☰
-      </button>
 
     </div>
   </header>
@@ -757,424 +832,583 @@ html
   <main>
 
     <!-- HERO -->
+
     <section class="hero">
+
       <div class="container hero-grid">
 
         <div>
+
           <div class="eyebrow">
-            24/7 beschikbaar
+            24/7 takeldienst
           </div>
 
           <h1>
-            Takeldienst in <span>Lier</span> wanneer je hulp nodig hebt.
+            Takeldienst in <span>Antwerpen & Lier</span>.
           </h1>
 
-          <p class="hero-text">
-            Taxi & Takeldienst KH Lier helpt bij autopech, een ongeval,
-            voertuigtakeling en gepland voertuigtransport. Lokaal in Lier
-            en omgeving, met mogelijkheden voor internationaal transport.
+          <p class="hero-copy">
+            Pech, een ongeval of een voertuig dat niet meer verder kan?
+            KH Company helpt particulieren met takeling, voertuigberging
+            en transport. Vanuit Lier bedienen we Antwerpen, de provincie
+            Antwerpen en ver daarbuiten.
           </p>
 
-          <div class="buttons">
-            <a class="btn btn-primary" href="tel:+32483435044">
+          <div class="hero-buttons">
+
+            <a href="tel:+32483435044" class="btn btn-primary">
               📞 Bel +32 483 43 50 44
             </a>
 
-            <a class="btn btn-secondary" href="#diensten">
+            <a href="#diensten" class="btn btn-outline">
               Bekijk onze diensten
             </a>
+
           </div>
+
         </div>
 
         <aside class="hero-card">
-          <h2>Direct hulp nodig?</h2>
 
-          <a class="emergency" href="tel:+32483435044">
-            📞 Bel ons 24/7
+          <h2>Hulp nodig?</h2>
+
+          <p>
+            Bel rechtstreeks. Je krijgt persoonlijk iemand aan de lijn.
+          </p>
+
+          <a href="tel:+32483435044" class="call-box">
+            📞 +32 483 43 50 44
           </a>
 
-          <div class="facts">
-            <div class="fact">
+          <div class="small-note">
+            24/7 bereikbaar · Lier · Antwerpen · Flanders
+          </div>
+
+          <div class="hero-facts">
+
+            <div class="hero-fact">
               <strong>24/7</strong>
               <small>bereikbaar</small>
             </div>
 
-            <div class="fact">
+            <div class="hero-fact">
               <strong>8,5 m</strong>
-              <small>trailer</small>
+              <small>laadlengte</small>
             </div>
 
-            <div class="fact">
-              <strong>2.550 kg</strong>
-              <small>laadvermogen</small>
+            <div class="hero-fact">
+              <strong>2.550 kg*</strong>
+              <small>payload</small>
             </div>
+
           </div>
+
         </aside>
 
       </div>
+
     </section>
 
+
     <!-- SERVICES -->
-    <section id="diensten" class="services">
+
+    <section id="diensten" class="dark-section">
+
       <div class="container">
 
-        <div class="section-head">
+        <div class="section-header">
+
           <div class="eyebrow">Onze diensten</div>
 
           <h2>
-            Hulp bij pech én transport.
+            Niet alleen slepen. Een oplossing vinden.
           </h2>
 
           <p>
-            Van een onverwachte panne tot gepland voertuigtransport:
-            KH Lier biedt verschillende oplossingen vanuit Lier.
+            Soms moet een voertuig getakeld worden. Soms kan het probleem
+            ter plaatse opgelost worden. We bekijken eerst wat er werkelijk
+            nodig is.
           </p>
+
         </div>
 
         <div class="service-grid">
 
-          <article class="service">
+          <article class="service-card">
             <div class="service-icon">🚨</div>
+            <h3>Takeldienst Antwerpen</h3>
+            <p>
+              24/7 takeldienst voor pech, ongevallen en voertuigen die
+              niet veilig verder kunnen rijden.
+            </p>
+            <a class="service-link" href="/takeldienst-antwerpen/">
+              Takeldienst Antwerpen →
+            </a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">📍</div>
             <h3>Takeldienst Lier</h3>
             <p>
-              Hulp bij autopech, een ongeval of een voertuig dat niet
-              verder kan rijden.
+              Vanuit Lier helpen we klanten in Lier en de omliggende
+              gemeenten.
             </p>
             <a class="service-link" href="/takeldienst-lier/">
-              Meer over takeldienst →
+              Takeldienst Lier →
             </a>
           </article>
 
-          <article class="service">
+          <article class="service-card">
             <div class="service-icon">🔧</div>
-            <h3>Pechhulp Lier</h3>
+            <h3>Pechhulp</h3>
             <p>
-              Zit je met pech onderweg? Neem contact op zodat we de
-              juiste hulp voor jouw situatie kunnen bepalen.
+              Batterij leeg, lekke band, verkeerd getankt of een ander
+              probleem? We bekijken eerst wat er mogelijk is.
             </p>
-            <a class="service-link" href="/pechhulp-lier/">
-              Meer over pechhulp →
+            <a class="service-link" href="/pechhulp-antwerpen/">
+              Pechhulp →
             </a>
           </article>
 
-          <article class="service">
+          <article class="service-card">
             <div class="service-icon">🚗</div>
+            <h3>Ongeval & voertuigberging</h3>
+            <p>
+              Ook beschadigde, niet-rijdende en moeilijk bereikbare
+              voertuigen kunnen worden geladen en vervoerd.
+            </p>
+            <a class="service-link" href="/ongeval-voertuigberging/">
+              Ongeval & berging →
+            </a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">🚚</div>
             <h3>Voertuigtransport</h3>
             <p>
-              Transport van auto's en lichte voertuigen met onze
-              8,5 meter lange trailer.
+              Transport van auto's, bestelwagens, motorhomes, motoren
+              en andere voertuigen.
             </p>
-            <a class="service-link" href="/voertuigtransport-lier/">
-              Meer over voertuigtransport →
+            <a class="service-link" href="/voertuigtransport/">
+              Voertuigtransport →
             </a>
           </article>
 
-          <article class="service">
+          <article class="service-card">
             <div class="service-icon">🌍</div>
             <h3>Internationaal transport</h3>
             <p>
-              Voertuigtransport over de grens. Bespreek je bestemming
-              en transportbehoefte met KH Lier.
+              Voertuigtransport door België, Europa en het Verenigd
+              Koninkrijk.
             </p>
             <a class="service-link" href="/internationaal-voertuigtransport/">
               Internationaal transport →
             </a>
           </article>
 
-          <article class="service">
-            <div class="service-icon">🚕</div>
-            <h3>Taxi Lier</h3>
-            <p>
-              Naast takeldienst en voertuigtransport verzorgt KH Lier
-              ook taxi- en personentransport.
-            </p>
-            <a class="service-link" href="/taxi-lier/">
-              Meer over taxi →
-            </a>
-          </article>
-
-          <article class="service">
-            <div class="service-icon">📞</div>
-            <h3>Hulp nodig?</h3>
-            <p>
-              Weet je niet welke dienst je nodig hebt? Bel ons en
-              leg kort uit wat er gebeurd is.
-            </p>
-            <a class="service-link" href="tel:+32483435044">
-              Bel KH Lier →
-            </a>
-          </article>
-
         </div>
+
       </div>
+
     </section>
 
-    <!-- WHY -->
-    <section>
-      <div class="container why">
 
-        <div>
-          <div class="eyebrow">Waarom KH Lier?</div>
+    <!-- DIFFERENCE -->
+
+    <section>
+
+      <div class="container difference">
+
+        <div class="difference-title">
+
+          <div class="eyebrow">Waarom KH Company?</div>
 
           <h2>
-            Een lokaal aanspreekpunt voor pech en transport.
-          </h2>
-        </div>
-
-        <div class="why-list">
-
-          <div class="why-item">
-            <strong>24/7 bereikbaar</strong>
-            <p>
-              KH Lier is dag en nacht bereikbaar, ook in het weekend.
-            </p>
-          </div>
-
-          <div class="why-item">
-            <strong>Gevestigd in Lier</strong>
-            <p>
-              Onze locatie bevindt zich aan de Pirroenstraat 3 in
-              2500 Lier.
-            </p>
-          </div>
-
-          <div class="why-item">
-            <strong>8,5 meter trailer</strong>
-            <p>
-              Voor voertuigtransport beschikken we over een trailer
-              van 8,5 meter lang.
-            </p>
-          </div>
-
-          <div class="why-item">
-            <strong>Tot 2 voertuigen</strong>
-            <p>
-              De trailer kan maximaal twee voertuigen tegelijk
-              vervoeren, met een totaal laadvermogen van 2.550 kg.
-            </p>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- PROCESS -->
-    <section id="werkwijze" class="process">
-      <div class="container">
-
-        <div class="section-head">
-          <div class="eyebrow">Zo werkt het</div>
-
-          <h2>
-            Van telefoontje naar oplossing.
+            We denken mee met de klant.
           </h2>
 
-          <p>
-            Bij pech is duidelijke communicatie belangrijk. Daarom
-            houden we het proces eenvoudig.
-          </p>
         </div>
 
-        <div class="steps">
+        <div class="difference-list">
 
-          <div class="step">
-            <div class="step-number">01</div>
-            <h3>Neem contact op</h3>
+          <div class="difference-item">
+
+            <strong>We zoeken eerst uit wat er nodig is.</strong>
+
             <p>
-              Bel ons op +32 483 43 50 44 en vertel waar je bent en
-              wat er met je voertuig aan de hand is.
+              Niet elk probleem betekent automatisch dat je een dure
+              takeling nodig hebt. Afhankelijk van de situatie kan een
+              andere oplossing verstandiger zijn.
             </p>
+
           </div>
 
-          <div class="step">
-            <div class="step-number">02</div>
-            <h3>We bespreken de situatie</h3>
+          <div class="difference-item">
+
+            <strong>Persoonlijk contact, 24/7.</strong>
+
             <p>
-              We bekijken welke vorm van hulp of transport nodig is.
+              Je belt niet naar een anoniem callcenter. KH Company
+              is dag en nacht bereikbaar.
             </p>
+
           </div>
 
-          <div class="step">
-            <div class="step-number">03</div>
-            <h3>Hulp of transport</h3>
+          <div class="difference-item">
+
+            <strong>Ook moeilijke voertuigen zijn bespreekbaar.</strong>
+
             <p>
-              Indien takelen of transport nodig is, wordt je voertuig
-              veilig verder geholpen.
+              Niet-rijdende voertuigen, geblokkeerde wielen,
+              ongevalwagens, motoren, campers en andere situaties
+              vragen vaak om een andere aanpak.
             </p>
+
           </div>
 
-          <div class="step">
-            <div class="step-number">04</div>
-            <h3>Naar de bestemming</h3>
+          <div class="difference-item">
+
+            <strong>Een netwerk wanneer we zelf bezig zijn.</strong>
+
             <p>
-              We bespreken waar het voertuig naartoe moet en regelen
-              het verdere transport.
+              KH Company werkt met vertrouwde partners in Vlaanderen.
+              Als we zelf niet beschikbaar zijn, proberen we mee een
+              oplossing te vinden.
             </p>
+
           </div>
 
         </div>
+
       </div>
+
     </section>
 
-    <!-- VEHICLE TRANSPORT -->
-    <section>
+
+    <!-- HIGHWAY -->
+
+    <section id="snelweg" class="highway">
+
       <div class="container">
 
-        <div class="section-head">
+        <div class="highway-box">
+
+          <div>
+
+            <div class="eyebrow">Pech op de snelweg</div>
+
+            <h2>
+              Eerst veilig. Daarna de takeldienst.
+            </h2>
+
+            <p>
+              Sta je met pech op de snelweg? Probeer niet meteen uit
+              te stappen om aan je voertuig te werken. Je veiligheid
+              komt eerst.
+            </p>
+
+            <p>
+              KH Company is 24/7 bereikbaar voor pech en takeling op
+              snelwegen in Antwerpen en omgeving.
+            </p>
+
+            <a href="tel:+32483435044" class="btn btn-primary">
+              Bel KH Company
+            </a>
+
+          </div>
+
+          <div class="safety-list">
+
+            <div class="safety-item">
+              <b>01</b>
+              <span>Zet je alarmlichten aan.</span>
+            </div>
+
+            <div class="safety-item">
+              <b>02</b>
+              <span>Ga, als dat veilig mogelijk is, achter de vangrail.</span>
+            </div>
+
+            <div class="safety-item">
+              <b>03</b>
+              <span>Draag een fluohesje als je het voertuig verlaat.</span>
+            </div>
+
+            <div class="safety-item">
+              <b>04</b>
+              <span>Blijf op een veilige plaats en bel KH Company.</span>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- TRANSPORT -->
+
+    <section id="transport">
+
+      <div class="container">
+
+        <div class="section-header">
+
           <div class="eyebrow">Voertuigtransport</div>
 
           <h2>
-            Transport van voertuigen vanuit Lier.
+            Van een stilgevallen auto tot internationaal transport.
           </h2>
 
           <p>
-            Naast interventies bij pech verzorgt KH Lier ook gepland
-            voertuigtransport.
+            KH Company vervoert voertuigen voor particulieren en
+            bedrijven, zowel lokaal als internationaal.
           </p>
-        </div>
-
-        <div class="area-box">
-
-          <p>
-            Onze trailer is 8,5 meter lang en biedt plaats aan maximaal
-            twee voertuigen. Het maximale totale laadvermogen bedraagt
-            2.550 kg.
-          </p>
-
-          <p>
-            Wil je een voertuig laten vervoeren? Neem contact op met
-            KH Lier om de bestemming, het voertuig en de praktische
-            vereisten te bespreken.
-          </p>
-
-          <a class="btn btn-primary" href="/voertuigtransport-lier/">
-            Bekijk voertuigtransport
-          </a>
 
         </div>
 
-      </div>
-    </section>
+        <div class="transport-grid">
 
-    <!-- AREA -->
-    <section id="werkgebied" class="area">
-      <div class="container">
+          <div class="transport-card">
 
-        <div class="section-head">
-          <div class="eyebrow">Werkgebied</div>
+            <h3>Wat kunnen we vervoeren?</h3>
 
-          <h2>
-            Takeldienst in Lier en omgeving.
-          </h2>
+            <p>
+              Het gaat niet alleen om gewone personenwagens. Afhankelijk
+              van afmetingen, gewicht en omstandigheden kunnen verschillende
+              soorten voertuigen worden vervoerd.
+            </p>
 
-          <p>
-            KH Lier is gevestigd in Lier en richt zich op klanten
-            in Lier en de omliggende regio.
-          </p>
-        </div>
+            <div class="tags">
+              <span class="tag">Auto's</span>
+              <span class="tag">Bestelwagens</span>
+              <span class="tag">Motoren</span>
+              <span class="tag">Motorhomes</span>
+              <span class="tag">Campers</span>
+              <span class="tag">Oldtimers</span>
+              <span class="tag">Elektrische auto's</span>
+              <span class="tag">Hybrides</span>
+              <span class="tag">Niet-rijdende voertuigen</span>
+            </div>
 
-        <div class="area-box">
+          </div>
 
-          <p>
-            Voor pechhulp, takeling of voertuigtransport kun je
-            rechtstreeks contact opnemen. We bekijken jouw locatie
-            en situatie en bespreken de mogelijkheden.
-          </p>
+          <div class="transport-card">
 
-          <div class="tags">
-            <span class="tag">Lier</span>
-            <span class="tag">Omgeving Lier</span>
-            <span class="tag">Provincie Antwerpen</span>
-            <span class="tag">Lokaal transport</span>
-            <span class="tag">Internationaal transport</span>
+            <h3>België, Europa & UK</h3>
+
+            <p>
+              Een voertuig gekocht in het buitenland? Een auto die naar
+              een garage moet? Transport naar of vanuit een ander Europees
+              land? Bespreek de opdracht rechtstreeks met KH Company.
+            </p>
+
+            <div class="tags">
+              <span class="tag">België</span>
+              <span class="tag">Nederland</span>
+              <span class="tag">Frankrijk</span>
+              <span class="tag">Duitsland</span>
+              <span class="tag">Europa</span>
+              <span class="tag">Verenigd Koninkrijk</span>
+            </div>
+
           </div>
 
         </div>
 
       </div>
+
     </section>
 
+
+    <!-- INTERNATIONAL -->
+
+    <section class="international">
+
+      <div class="container international-inner">
+
+        <div class="eyebrow">Vanuit Lier naar Europa</div>
+
+        <h2>
+          <span>Gebaseerd in Lier.</span><br>
+          Klaar voor transport ver daarbuiten.
+        </h2>
+
+        <p>
+          Voor lokale takeldiensten ligt onze focus op Antwerpen,
+          Lier en de ruime regio. Voor voertuigtransport reikt onze
+          service veel verder: België, Europa en het Verenigd Koninkrijk.
+        </p>
+
+        <a href="/internationaal-voertuigtransport/" class="btn btn-primary">
+          Internationaal voertuigtransport
+        </a>
+
+      </div>
+
+    </section>
+
+
+    <!-- AREA -->
+
+    <section id="werkgebied" class="dark-section">
+
+      <div class="container">
+
+        <div class="area-box">
+
+          <div class="eyebrow">Werkgebied</div>
+
+          <h2>
+            Antwerpen is onze grote lokale markt.
+          </h2>
+
+          <p>
+            KH Company is gevestigd in Lier en werkt voor klanten in
+            Antwerpen-stad en de provincie Antwerpen. We zijn vertrouwd
+            met onder andere Hoboken en Deurne en kunnen opdrachten
+            uitvoeren in de ruime regio.
+          </p>
+
+          <p>
+            Ook Mechelen, de Kempen, Turnhout, Herentals en andere
+            plaatsen in en rond Antwerpen behoren tot ons werkgebied.
+            Voor voertuigtransport werken we veel ruimer.
+          </p>
+
+          <div class="tags">
+            <span class="tag">Antwerpen</span>
+            <span class="tag">Lier</span>
+            <span class="tag">Hoboken</span>
+            <span class="tag">Deurne</span>
+            <span class="tag">Mechelen</span>
+            <span class="tag">Kempen</span>
+            <span class="tag">Turnhout</span>
+            <span class="tag">Herentals</span>
+            <span class="tag">Provincie Antwerpen</span>
+            <span class="tag">Vlaanderen</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
     <!-- FAQ -->
+
     <section id="faq">
+
       <div class="container faq">
 
-        <div class="section-head">
+        <div class="section-header">
+
           <div class="eyebrow">Veelgestelde vragen</div>
 
           <h2>
-            Veelgestelde vragen over takeldienst en transport.
+            Vragen over takelen en transport?
           </h2>
+
         </div>
 
         <details>
-          <summary>Is KH Lier 24/7 bereikbaar?</summary>
+          <summary>Is KH Company 24/7 bereikbaar?</summary>
           <p>
-            Ja. KH Lier is 24/7 bereikbaar, ook 's nachts en in het weekend.
+            Ja. KH Company is 24 uur per dag, 7 dagen per week bereikbaar
+            voor takeldienst, pech en transport.
           </p>
         </details>
 
         <details>
-          <summary>Waar is KH Lier gevestigd?</summary>
+          <summary>Waar is KH Company gevestigd?</summary>
           <p>
-            Taxi & Takeldienst KH Lier is gevestigd aan de Pirroenstraat 3,
-            2500 Lier, België.
+            KH Company is gevestigd in Lier, provincie Antwerpen.
+            Van daaruit bedienen we Antwerpen en de ruime regio.
           </p>
         </details>
 
         <details>
-          <summary>Wanneer kan ik een takeldienst nodig hebben?</summary>
+          <summary>Wat kost een takeldienst?</summary>
           <p>
-            Bijvoorbeeld wanneer je voertuig door pech, een ongeval of
-            een ander probleem niet veilig verder kan rijden.
+            Een takeling is afhankelijk van de situatie, locatie,
+            afstand en het soort interventie. Lokale opdrachten starten
+            vanaf ongeveer €100. Snelweginterventies starten vanaf
+            ongeveer €200. Neem contact op voor een inschatting van
+            jouw situatie.
           </p>
         </details>
 
         <details>
-          <summary>Doet KH Lier voertuigtransport?</summary>
+          <summary>Kunnen jullie een auto vervoeren die niet meer rijdt?</summary>
           <p>
-            Ja. KH Lier verzorgt voertuigtransport met een trailer van
-            8,5 meter. Er kunnen maximaal twee voertuigen worden vervoerd,
-            met een totaal laadvermogen van 2.550 kg.
+            Ja. KH Company kan ook niet-rijdende voertuigen, voertuigen
+            met geblokkeerde wielen en beschadigde voertuigen vervoeren,
+            afhankelijk van de omstandigheden en het gewicht.
           </p>
         </details>
 
         <details>
-          <summary>Doet KH Lier internationaal voertuigtransport?</summary>
+          <summary>Doen jullie transport van campers en motoren?</summary>
           <p>
-            Ja. KH Lier biedt naast lokaal transport ook internationaal
-            voertuigtransport. Neem contact op om je bestemming en
-            transportbehoefte te bespreken.
+            Ja. Naast personenwagens kunnen we onder andere motoren,
+            campers, motorhomes en bestelwagens transporteren, binnen
+            de technische en wettelijke mogelijkheden van de opdracht.
           </p>
         </details>
 
         <details>
-          <summary>Hoe neem ik contact op?</summary>
+          <summary>Doen jullie internationaal voertuigtransport?</summary>
           <p>
-            Je kunt 24/7 bellen via
-            <a href="tel:+32483435044">+32 483 43 50 44</a>
-            of mailen via
-            <a href="mailto:info@khlier.be">info@khlier.be</a>.
+            Ja. KH Company verzorgt voertuigtransport door België,
+            Europa en het Verenigd Koninkrijk.
+          </p>
+        </details>
+
+        <details>
+          <summary>Kan ik als toerist hulp krijgen als ik geen Nederlands spreek?</summary>
+          <p>
+            Ja. KH Company kan klanten helpen in het Nederlands,
+            Frans en Engels. Voor Duitstalige klanten kan ook
+            Duitstalige ondersteuning worden geregeld.
+          </p>
+        </details>
+
+        <details>
+          <summary>Wat moet ik doen als mijn auto op de snelweg stilvalt?</summary>
+          <p>
+            Zet je alarmlichten aan. Verlaat het voertuig alleen als
+            dat veilig kan en ga achter de vangrail staan. Draag een
+            fluohesje wanneer je het voertuig verlaat. Bel vervolgens
+            KH Company voor hulp.
           </p>
         </details>
 
       </div>
+
     </section>
 
+
     <!-- CONTACT -->
+
     <section id="contact" class="contact">
+
       <div class="container contact-grid">
 
         <div class="contact-card">
 
-          <div class="eyebrow">Contact</div>
+          <div class="eyebrow">24/7 contact</div>
 
           <h2>
-            Hulp nodig? Bel ons rechtstreeks.
+            Pech? Ongeval? Transport nodig?
           </h2>
 
           <p>
-            Heb je pech, wil je een voertuig laten transporteren of
-            heb je een vraag? Neem contact op met KH Lier.
+            Leg kort uit wat er aan de hand is. We bekijken samen
+            wat de beste oplossing is.
           </p>
 
           <div class="contact-details">
@@ -1194,13 +1428,13 @@ html
             </div>
 
             <div class="contact-detail">
-              <small>Adres</small>
+              <small>Vestiging</small>
               Pirroenstraat 3, 2500 Lier, België
             </div>
 
             <div class="contact-detail">
               <small>Beschikbaarheid</small>
-              24/7
+              24 uur / 7 dagen
             </div>
 
           </div>
@@ -1209,145 +1443,144 @@ html
 
         <div class="contact-card">
 
-          <h2>Stuur een bericht</h2>
+          <div class="eyebrow">Snelste optie</div>
 
-          <!--
-            IMPORTANT:
-            GitHub Pages is static hosting and cannot process this form itself.
-            The form will be connected to a free form provider in a later step.
-          -->
+          <h2>
+            Bel rechtstreeks.
+          </h2>
 
-          <form
-            action="#"
-            method="post"
-            onsubmit="return false;"
-          >
+          <p>
+            Voor pech of een dringende interventie is bellen de snelste
+            manier om uit te leggen waar je bent en wat er gebeurd is.
+          </p>
 
-            <label>
-              Naam
-              <input
-                type="text"
-                name="name"
-                placeholder="Jouw naam"
-                autocomplete="name"
-              >
-            </label>
+          <a href="tel:+32483435044" class="btn btn-primary">
+            📞 Bel +32 483 43 50 44
+          </a>
 
-            <label>
-              Telefoon
-              <input
-                type="tel"
-                name="phone"
-                placeholder="+32 ..."
-                autocomplete="tel"
-              >
-            </label>
+          <p style="margin-top:22px;">
+            Voor niet-dringend voertuigtransport kun je ook mailen:
+          </p>
 
-            <label>
-              E-mail
-              <input
-                type="email"
-                name="email"
-                placeholder="jouw@email.be"
-                autocomplete="email"
-              >
-            </label>
-
-            <label>
-              Type hulp
-              <select name="service">
-                <option value="">Selecteer</option>
-                <option>Takeldienst</option>
-                <option>Pechhulp</option>
-                <option>Voertuigtransport</option>
-                <option>Internationaal transport</option>
-                <option>Taxi</option>
-                <option>Andere</option>
-              </select>
-            </label>
-
-            <label>
-              Bericht
-              <textarea
-                name="message"
-                placeholder="Vertel kort wat er gebeurd is..."
-              ></textarea>
-            </label>
-
-            <button
-              class="btn btn-primary"
-              type="submit"
-            >
-              Bericht versturen
-            </button>
-
-          </form>
+          <a href="mailto:info@khlier.be" class="btn btn-outline">
+            ✉ info@khlier.be
+          </a>
 
         </div>
 
       </div>
+
     </section>
 
   </main>
 
+
+  <!-- FOOTER -->
+
   <footer>
+
     <div class="container">
 
       <div class="footer-grid">
 
         <div>
-          <h3>KH Lier</h3>
+
+          <h3>KH Company</h3>
+
           <p>
-            Taxi & Takeldienst KH Lier voor takeldienst, pechhulp,
-            voertuigtransport en taxi in Lier en omgeving.
+            24/7 takeldienst, pechhulp, voertuigberging en
+            voertuigtransport vanuit Lier naar Antwerpen,
+            België, Europa en het Verenigd Koninkrijk.
           </p>
+
         </div>
 
         <div>
+
           <h3>Diensten</h3>
+
           <ul>
-            <li><a href="/takeldienst-lier/">Takeldienst Lier</a></li>
-            <li><a href="/pechhulp-lier/">Pechhulp Lier</a></li>
-            <li><a href="/voertuigtransport-lier/">Voertuigtransport</a></li>
-            <li><a href="/internationaal-voertuigtransport/">Internationaal transport</a></li>
-            <li><a href="/taxi-lier/">Taxi Lier</a></li>
+            <li>
+              <a href="/takeldienst-antwerpen/">
+                Takeldienst Antwerpen
+              </a>
+            </li>
+
+            <li>
+              <a href="/takeldienst-lier/">
+                Takeldienst Lier
+              </a>
+            </li>
+
+            <li>
+              <a href="/pechhulp-antwerpen/">
+                Pechhulp Antwerpen
+              </a>
+            </li>
+
+            <li>
+              <a href="/ongeval-voertuigberging/">
+                Ongeval & berging
+              </a>
+            </li>
+
+            <li>
+              <a href="/voertuigtransport/">
+                Voertuigtransport
+              </a>
+            </li>
+
+            <li>
+              <a href="/internationaal-voertuigtransport/">
+                Internationaal transport
+              </a>
+            </li>
           </ul>
+
         </div>
 
         <div>
+
           <h3>Contact</h3>
+
           <ul>
             <li>Pirroenstraat 3</li>
             <li>2500 Lier, België</li>
+
             <li>
               <a href="tel:+32483435044">
                 +32 483 43 50 44
               </a>
             </li>
+
             <li>
               <a href="mailto:info@khlier.be">
                 info@khlier.be
               </a>
             </li>
           </ul>
+
         </div>
 
       </div>
 
       <div class="copyright">
-        © 2026 Taxi & Takeldienst KH Lier · Onderdeel van KH Company BV
+        © 2026 KH Company BV · Takeldienst Antwerpen & Lier
       </div>
 
     </div>
+
   </footer>
 
-  <!-- Mobile call button -->
+
+  <!-- MOBILE CALL BUTTON -->
+
   <a
-    class="mobile-call"
     href="tel:+32483435044"
-    aria-label="Bel Taxi en Takeldienst KH Lier"
+    class="mobile-call"
+    aria-label="Bel KH Company 24/7"
   >
-    📞 Bel KH Lier · 24/7
+    📞 Bel KH Company · 24/7
   </a>
 
 </body>
